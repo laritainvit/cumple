@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tenés una invitación 💌</title>
-<meta property="og:title" content="Tenés una invitación 💌">
+<title>Tenés una invitación 🎉</title>
+<meta property="og:title" content="Tenés una invitación 🎉">
 <meta property="og:description" content="Tocá para abrir el telón ✨">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
@@ -63,13 +63,17 @@ button:focus-visible,.btn:focus-visible{outline:3px solid #3c0019;outline-offset
 #musica{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:8;visibility:hidden;padding:11px 17px;border-radius:40px;border:2px solid var(--oro);background:#fff;color:var(--oscuro);font:700 16px var(--serif);box-shadow:0 6px 16px #4a001f44;cursor:pointer}
 .open #musica{visibility:visible}
 @media (prefers-reduced-motion:reduce){#brillos{display:none}.flor,#abrir{animation:none}}
+/* Whimsical */
+body{background:radial-gradient(circle at 50% 25%,#fff,#fde4ed 35%,#e6d5fb 70%,#f6b8d2)}
+#brillos .serp{position:absolute;top:-90px;animation:caer linear infinite}
+@keyframes caer{0%{transform:translate(0,0) rotate(-20deg)}25%{transform:translate(22px,30vh) rotate(18deg)}50%{transform:translate(-18px,60vh) rotate(-16deg)}75%{transform:translate(20px,90vh) rotate(20deg)}100%{transform:translate(0,120vh) rotate(-20deg)}}
 </style>
 </head>
 <body>
 <main>
   <article class="card">
-    <span class="flor f1">✿</span><span class="flor f2">❀</span><span class="flor f3">✦</span><span class="flor f4">✿</span>
-    <p class="orn" style="--d:0">❀♥❀</p>
+    <span class="flor f1">✿</span><span class="flor f2">❀</span><span class="flor f3">🦋</span><span class="flor f4">✿</span>
+    <p class="orn" style="--d:0">✿🎀✿</p>
     <h2 style="--d:1">¡Estás invitado/a a celebrar conmigo!</h2>
     <h1 style="--d:2"><span id="nombre"></span></h1>
     <p class="sub" style="--d:3">y cumplo</p>
@@ -87,7 +91,7 @@ button:focus-visible,.btn:focus-visible{outline:3px solid #3c0019;outline-offset
 <div id="brillos" aria-hidden="true"></div>
 <div id="portada">
   <p>Hay una sorpresa para vos…</p>
-  <button id="abrir">💌 ¡Abrí tu invitación!</button>
+  <button id="abrir">🎀 ¡Abrí tu invitación!</button>
 </div>
 <button id="musica">🎵 Activar música</button>
 
@@ -119,8 +123,18 @@ document.querySelectorAll(".lado").forEach(lado => {
 
 for (let i = 0; i < 24; i++) {
   const s = document.createElement("span");
-  s.textContent = "✦♥★✿✧"[i % 5];
+  s.textContent = "✦✿★✧☾"[i % 5];
   s.style.cssText = `left:${Math.random()*95}%;top:${Math.random()*94}%;font-size:${10+Math.random()*15}px;animation-delay:-${Math.random()*3.4}s`;
+  $("brillos").append(s);
+}
+
+/* Serpentinas */
+const COLORES = ["#ff8fbd","#e0b445","#b79cf0","#8fd8c4","#ffffff"];
+for (let i = 0; i < 18; i++) {
+  const s = document.createElement("i");
+  s.className = "serp";
+  s.innerHTML = `<svg width="24" height="80" viewBox="0 0 24 80" fill="none"><path d="M12 3C28 14-4 22 12 33S-4 52 12 62s4 12 2 15" stroke="${COLORES[i%5]}" stroke-width="5" stroke-linecap="round"/></svg>`;
+  s.style.cssText = `left:${Math.random()*94}%;animation-duration:${7+Math.random()*6}s;animation-delay:-${Math.random()*12}s`;
   $("brillos").append(s);
 }
 

@@ -138,8 +138,7 @@ for (let i = 0; i < 18; i++) {
   $("brillos").append(s);
 }
 
-$("abrir").onclick = () => { scrollTo(0,0); document.body.classList.add("open"); };
-
+$("abrir").onclick = () => { scrollTo(0,0); document.body.classList.add("open"); if (!sonando) $("musica").click(); };
 /* Música: solo suena si la persona toca el botón */
 const NOTAS = [[0,.75],[0,.25],[2,1],[0,1],[5,1],[4,2],[0,.75],[0,.25],[2,1],[0,1],[7,1],[5,2],
   [0,.75],[0,.25],[12,1],[9,1],[5,1],[4,1],[2,2],[10,.75],[10,.25],[9,1],[5,1],[7,1],[5,2]];

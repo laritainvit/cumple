@@ -173,6 +173,7 @@ $("musica").onclick = () => {
   }
 };
 document.addEventListener("visibilitychange", () => { if (document.hidden && sonando) $("musica").click(); });
+  $("abrir").addEventListener("click", () => { if (!sonando) $("musica").click(); });
 </script>
 </body>
 </html>

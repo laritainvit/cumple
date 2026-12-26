@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tenés una invitación 💌</title>
+<meta property="og:title" content="Tenés una invitación 💌">
+<meta property="og:description" content="Tocá para abrir el telón ✨">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#d94f80;--oscuro:#8e1f4c;--pastel:#fde4ed;--oro:#c9a24a;--oro2:#f7e3a1;--script:'Great Vibes',cursive;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--serif);font-weight:500;color:#6d2442;overflow:hidden;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 50% 30%,#fff,#fde4ed 45%,#f3a9c4)}
+body.open{overflow-x:hidden;overflow-y:auto}
+
+/* Invitación */
+main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:13vh 10vw 90px;visibility:hidden}
+.open main{visibility:visible}
+.card{position:relative;width:100%;max-width:440px;text-align:center;padding:60px 20px 36px;background:#fffafb;border:2px solid var(--oro);border-radius:200px 200px 22px 22px;box-shadow:0 0 0 6px #fff,0 0 0 7px var(--oro),0 24px 60px #8e1f4c55;opacity:0;transform:translateY(40px) scale(.88);transition:opacity 1.6s .8s,transform 2s cubic-bezier(.2,.8,.2,1) .8s}
+.open .card{opacity:1;transform:none}
+.open .card>:not(.flor){animation:sube .9s calc(1.3s + var(--d)*.17s) both}
+@keyframes sube{from{opacity:0;transform:translateY(18px)}}
+.orn{color:var(--oro);font-size:24px;letter-spacing:8px}
+h2{font-size:21px;line-height:1.3;max-width:260px;margin:8px auto}
+h1{font:400 clamp(54px,16vw,80px)/1.3 var(--script);overflow-wrap:anywhere}
+h1 span{padding:0 6px;background:linear-gradient(110deg,#8a6118,#d4ad52 30%,#9a7020 55%,#e0bd66 75%,#8a6118);background-size:220%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 5s linear infinite}
+@keyframes brillo{to{background-position:-220% 0}}
+.sub{font-size:22px;font-style:italic}
+.edad{display:inline-flex;flex-direction:column;justify-content:center;min-width:100px;height:100px;padding:0 16px;margin:8px 0 20px;border-radius:60px;background:var(--pastel);border:2px solid var(--oro);box-shadow:inset 0 0 0 4px #fff;line-height:1}
+.edad b{font-size:42px}
+.dato{border-top:1px solid #c9a24a66;padding:11px 0;font-size:22px;overflow-wrap:anywhere}
+.dato b{display:block;font-size:15px;color:#96701f}
+.msj{font-size:22px;font-style:italic;line-height:1.4;padding:16px 4px;border-top:1px solid #c9a24a66}
+h3{font:400 54px/1.3 var(--script);color:var(--rosa);margin-bottom:10px}
+.btn{display:inline-block;padding:15px 24px;border-radius:50px;border:2px solid var(--oro2);background:linear-gradient(135deg,#e8679a,#a92a5f);color:#fff;font:700 18px var(--serif);text-decoration:none;box-shadow:0 8px 20px #a92a5f66}
+.flor{position:absolute;font-size:52px;color:#e8789f;text-shadow:0 0 6px #fff;animation:mece 5s ease-in-out infinite alternate}
+.f1{left:-16px;bottom:-22px}.f2{right:-16px;bottom:-22px;animation-delay:-2s}.f3{left:-14px;top:38%;font-size:34px;color:var(--oro)}.f4{right:-14px;top:22%;font-size:38px}
+@keyframes mece{from{transform:rotate(-18deg)}to{transform:rotate(18deg) scale(1.1)}}
+
+/* Telón: cada lado son 7 pliegues que se amontonan hacia el costado */
+#telon{position:fixed;inset:0;z-index:5;pointer-events:none}
+.lado{position:absolute;top:0;bottom:0;left:0;width:50.3%;background:var(--rosa)}
+.lado.d{left:auto;right:0;transform:scaleX(-1)}
+.open .lado{background:none}
+.lado i{position:absolute;top:0;bottom:0;left:calc(var(--i)*100%/7);width:calc(100%/7 + 2px);transform-origin:left;transition:transform 3s cubic-bezier(.65,0,.25,1) calc((6 - var(--i))*.08s);will-change:transform;box-shadow:7px 0 18px #4a001f55;
+background:repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,#3d001814 0 1px,transparent 1px 3px),linear-gradient(#3c001999,transparent 22%,transparent 72%,#3c001977),linear-gradient(90deg,#8e1f4c,#d94f80 22%,#fbb3cc 46%,#d94f80 72%,#8e1f4c)}
+.lado i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;border-top:5px solid var(--oro);background:repeating-linear-gradient(90deg,var(--oro2) 0 2px,var(--oro) 2px 4px,transparent 4px 5px)}
+.open .lado i{transform:translateX(calc(var(--i)*-80%)) scaleX(.2)}
+.cenefa{position:absolute;top:0;left:0;right:0;height:8vh;border-bottom:4px solid var(--oro);background:linear-gradient(#3c0019aa,transparent),repeating-linear-gradient(90deg,#8e1f4c 0,#e4668f 30px,#8e1f4c 60px)}
+.cenefa::after{content:"";position:absolute;top:100%;left:0;right:0;height:34px;background:radial-gradient(circle at 30px 0,#b83668 28px,var(--oro2) 29px 31px,transparent 32px);background-size:60px 34px;filter:drop-shadow(0 5px 4px #4a001f66)}
+
+/* Portada, destellos y música */
+#portada{position:fixed;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;text-align:center;background:radial-gradient(circle,#fff4,transparent 45%,#3c001966);transition:opacity .6s,transform .6s,visibility .6s}
+.open #portada{opacity:0;visibility:hidden;transform:scale(1.15)}
+#portada p{font:400 38px/1.3 var(--script);color:#fff;text-shadow:0 2px 12px #5c0a2e}
+#abrir{font:700 22px var(--serif);color:#5f1532;padding:19px 30px;border-radius:50px;border:3px solid #fff;cursor:pointer;background:linear-gradient(120deg,#c9a24a,#fff0b8 45%,#d8b25a);animation:late 1.8s ease-in-out infinite}
+@keyframes late{0%,100%{transform:scale(1);box-shadow:0 0 16px #f7e3a188,0 10px 24px #4a001f88}50%{transform:scale(1.06);box-shadow:0 0 44px #f7e3a1,0 10px 24px #4a001f88}}
+button:focus-visible,.btn:focus-visible{outline:3px solid #3c0019;outline-offset:4px}
+#brillos{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden;color:var(--oro2)}
+.open #brillos{color:var(--oro)}
+#brillos span{position:absolute;text-shadow:0 0 8px #fff;animation:titila 3.4s ease-in-out infinite}
+@keyframes titila{0%,100%{opacity:.1;transform:translateY(0) scale(.6)}50%{opacity:.9;transform:translateY(-22px) scale(1.1) rotate(25deg)}}
+#musica{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:8;visibility:hidden;padding:11px 17px;border-radius:40px;border:2px solid var(--oro);background:#fff;color:var(--oscuro);font:700 16px var(--serif);box-shadow:0 6px 16px #4a001f44;cursor:pointer}
+.open #musica{visibility:visible}
+@media (prefers-reduced-motion:reduce){#brillos{display:none}.flor,#abrir{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <article class="card">
+    <span class="flor f1">✿</span><span class="flor f2">❀</span><span class="flor f3">✦</span><span class="flor f4">✿</span>
+    <p class="orn" style="--d:0">❀♥❀</p>
+    <h2 style="--d:1">¡Estás invitado/a a celebrar conmigo!</h2>
+    <h1 style="--d:2"><span id="nombre"></span></h1>
+    <p class="sub" style="--d:3">y cumplo</p>
+    <div class="edad" style="--d:4"><b id="edad"></b>años</div>
+    <div class="dato" style="--d:5"><b>📅 Fecha</b><span id="fecha"></span></div>
+    <div class="dato" style="--d:6"><b>🕒 Horario</b><span id="hora"></span></div>
+    <div class="dato" style="--d:7"><b>📍 Lugar</b><span id="lugar"></span></div>
+    <p class="msj" id="mensaje" style="--d:8"></p>
+    <h3 style="--d:9">¡Te espero!</h3>
+    <a class="btn" id="wa" target="_blank" rel="noopener" style="--d:10">💬 Confirmar asistencia por WhatsApp</a>
+  </article>
+</main>
+
+<div id="telon" aria-hidden="true"><div class="lado"></div><div class="lado d"></div><div class="cenefa"></div></div>
+<div id="brillos" aria-hidden="true"></div>
+<div id="portada">
+  <p>Hay una sorpresa para vos…</p>
+  <button id="abrir">💌 ¡Abrí tu invitación!</button>
+</div>
+<button id="musica">🎵 Activar música</button>
+
+<script>
+/* ✏️ EDITÁ SOLAMENTE ESTOS DATOS */
+const DATOS = {
+  nombre:   "[NOMBRE]",
+  edad:     "[EDAD]",
+  fecha:    "[FECHA]",
+  hora:     "[HORA]",
+  lugar:    "[DIRECCIÓN]",
+  mensaje:  "[MENSAJE]",
+  whatsapp: "",  // con código de país, solo números. Ej: "5491123456789"
+  musica:   ""   // opcional: "cancion.mp3". Vacío = cajita musical
+};
+
+const $ = id => document.getElementById(id);
+["nombre","edad","fecha","hora","lugar","mensaje"].forEach(k => $(k).textContent = DATOS[k]);
+$("wa").href = "https://wa.me/" + DATOS.whatsapp.replace(/\D/g,"") + "?text=" +
+  encodeURIComponent(`¡Hola! Confirmo mi asistencia al cumple de ${DATOS.nombre} 🎉`);
+
+document.querySelectorAll(".lado").forEach(lado => {
+  for (let i = 0; i < 7; i++) {
+    const pliegue = document.createElement("i");
+    pliegue.style.setProperty("--i", i);
+    lado.append(pliegue);
+  }
+});
+
+for (let i = 0; i < 24; i++) {
+  const s = document.createElement("span");
+  s.textContent = "✦♥★✿✧"[i % 5];
+  s.style.cssText = `left:${Math.random()*95}%;top:${Math.random()*94}%;font-size:${10+Math.random()*15}px;animation-delay:-${Math.random()*3.4}s`;
+  $("brillos").append(s);
+}
+
+$("abrir").onclick = () => { scrollTo(0,0); document.body.classList.add("open"); };
+
+/* Música: solo suena si la persona toca el botón */
+const NOTAS = [[0,.75],[0,.25],[2,1],[0,1],[5,1],[4,2],[0,.75],[0,.25],[2,1],[0,1],[7,1],[5,2],
+  [0,.75],[0,.25],[12,1],[9,1],[5,1],[4,1],[2,2],[10,.75],[10,.25],[9,1],[5,1],[7,1],[5,2]];
+let ctx, pista, reloj, sonando = false;
+
+function cajita() {
+  let t = ctx.currentTime + .1;
+  for (const [n, d] of NOTAS) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = 523.25 * 2 ** (n / 12);
+    g.gain.setValueAtTime(.13, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + d*.55 + .5);
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t + d*.55 + .5);
+    t += d*.55;
+  }
+  reloj = setTimeout(cajita, (t - ctx.currentTime + 1) * 1000);
+}
+
+$("musica").onclick = () => {
+  sonando = !sonando;
+  $("musica").textContent = sonando ? "⏸ Pausar música" : "🎵 Activar música";
+  if (DATOS.musica) {
+    if (!pista) { pista = new Audio(DATOS.musica); pista.loop = true; }
+    sonando ? pista.play() : pista.pause();
+  } else if (sonando) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    cajita();
+  } else {
+    clearTimeout(reloj);
+    ctx.close();
+  }
+};
+document.addEventListener("visibilitychange", () => { if (document.hidden && sonando) $("musica").click(); });
+</script>
+</body>
+</html>

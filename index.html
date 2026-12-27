@@ -177,7 +177,10 @@ document.addEventListener("visibilitychange", () => { if (document.hidden && son
   const mapa = $("wa").cloneNode();
 mapa.id = "mapa";
 mapa.textContent = "📍 Ver en el mapa";
-mapa.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(DATOS.lugar);
+const esApple = /iPhone|iPad|iPod/.test(navigator.userAgent);
+mapa.href = (esApple
+  ? "https://maps.apple.com/?q="
+  : "https://www.google.com/maps/search/?api=1&query=") + encodeURIComponent(DATOS.lugar);
 mapa.style.cssText = "display:table;margin:12px auto 0";
 $("lugar").after(mapa);
 </script>

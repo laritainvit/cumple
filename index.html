@@ -100,10 +100,10 @@ body{background:radial-gradient(circle at 50% 25%,#fff,#fde4ed 35%,#e6d5fb 70%,#
 const DATOS = {
   nombre:   "Larita",
   edad:     "20",
-  fecha:    "[08/02]",
-  hora:     "[12:00 a 18:30hs]",
-  lugar:    "DIRECCIÓN",
-  mensaje:  "Traer maya,toalla y protector. Confirmar hasta el 01/02",
+  fecha:    "[06/02]",
+  hora:     "[12:00 a 18:00hs]",
+  lugar:    "Chubut 2332, Tandil, Buenos Aires",
+  mensaje:  "Traer maya, toalla y protector. Confirmar hasta el 01/02",
   whatsapp: "",  // con código de país, solo números. Ej: "5491123456789"
   musica:   "cancion.mp3"   // opcional: "cancion.mp3". Vacío = cajita musical
 };
@@ -174,6 +174,12 @@ $("musica").onclick = () => {
 };
 document.addEventListener("visibilitychange", () => { if (document.hidden && sonando) $("musica").click(); });
   $("abrir").addEventListener("click", () => { if (!sonando) $("musica").click(); });
+  const mapa = $("wa").cloneNode();
+mapa.id = "mapa";
+mapa.textContent = "📍 Ver en el mapa";
+mapa.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(DATOS.lugar);
+mapa.style.cssText = "display:table;margin:12px auto 0";
+$("lugar").after(mapa);
 </script>
 </body>
 </html>
